@@ -10,6 +10,9 @@ on:
       - main
       - develop
 
+permissions:
+  contents: read # Read repository code
+
 concurrency:
   group: test-${{ github.ref }}
   cancel-in-progress: true
@@ -29,7 +32,7 @@ jobs:
           node-version: 20.x
 
       - name: 📦 Install pnpm
-        uses: pnpm/action-setup@v3
+        uses: pnpm/action-setup@v4
         with:
           version: 8
 
@@ -42,16 +45,6 @@ jobs:
       - name: 📊 Generate coverage report
         run: pnpm test:coverage
         continue-on-error: true
-
-      # - name: 📤 Upload coverage to Codecov
-      #   uses: codecov/codecov-action@v3
-      #   if: always()
-      #   with:
-      #     files: ./coverage/coverage-final.json
-      #     flags: unittests
-      #     name: codecov-umbrella
-      #     fail_ci_if_error: false
-      #     verbose: true
 
       - name: ✅ Test execution summary
         if: success()

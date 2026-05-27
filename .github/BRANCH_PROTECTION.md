@@ -140,7 +140,6 @@ The following workflows protect code quality:
 
 - Run complete test suite
 - Generate coverage reports
-- Upload to Codecov
 - Report test metrics
 
 ### 4. PR Quality Gates (`pr-checks.yml`)

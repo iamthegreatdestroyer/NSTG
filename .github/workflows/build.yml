@@ -10,6 +10,10 @@ on:
       - main
       - develop
 
+permissions:
+  contents: read # Read repository code
+  actions: write # Upload artifacts
+
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
@@ -35,7 +39,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: 📦 Install pnpm
-        uses: pnpm/action-setup@v3
+        uses: pnpm/action-setup@v4
         with:
           version: 8
 

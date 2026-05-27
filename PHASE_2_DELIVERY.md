@@ -124,14 +124,12 @@ Phase 2 successfully establishes comprehensive GitHub Actions CI/CD infrastructu
 4. Install dependencies
 5. Run `pnpm test` (Vitest)
 6. Generate coverage reports (`pnpm test:coverage`)
-7. Upload to Codecov
-8. Generate execution summary
+7. Generate execution summary
 
-**Coverage Upload**:
+**Coverage Reports**:
 
-- Codecov integration enabled
-- Automatic PR comments with coverage changes
-- Historical trend tracking
+- Local coverage generation enabled
+- Coverage reports in `/coverage` directory
 
 **Status**: Required for both main and develop branches
 
@@ -322,7 +320,6 @@ GitHub Event (Push/PR)
 │ Test Execution (Ubuntu, Node 20.x)             │
 │ - Vitest unit tests                             │
 │ - Coverage report generation                    │
-│ - Codecov upload                                │
 │ Status: REQUIRED (3–4 min)                      │
 └─────────────────────────────────────────────────┘
     ↓ (if PR)
@@ -386,13 +383,6 @@ concurrency:
    - Build outputs retained 3 days
    - Coverage reports for trend analysis
    - Automatic cleanup after retention period
-
-### Codecov Integration
-
-- Automatic PR comments with coverage analysis
-- Coverage trend visualization
-- Threshold enforcement (if configured)
-- Historical data preservation
 
 ---
 
@@ -464,8 +454,8 @@ concurrency:
 | PR quality gates          | ✅     | `pr-checks.yml` created and documented |
 | Branch protection config  | ✅     | `BRANCH_PROTECTION.md` created         |
 | Developer documentation   | ✅     | Comprehensive guide created            |
-| Codecov integration       | ✅     | Configured in test.yml                 |
-| All Core packages covered | ✅     | @nstg/core, @nstg/smt-solver pass      |
+
+| All Core packages covered | ✅ | @nstg/core, @nstg/smt-solver pass |
 
 ---
 
@@ -489,7 +479,6 @@ concurrency:
 3. **Monitor First Workflow Runs**
    - Verify all workflows trigger correctly
    - Check for any environment issues
-   - Confirm Codecov integration works
 
 4. **Configure Branch Protection** (Requires Admin)
    - Follow steps in `.github/BRANCH_PROTECTION.md`
@@ -536,7 +525,7 @@ on: [push, pull_request]
 runs: [Node 20.x]
 status: REQUIRED
 duration: 3-4 min
-coverage: Codecov
+coverage: Local only
 ```
 
 ### PR Quality Gates

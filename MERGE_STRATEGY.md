@@ -7,15 +7,15 @@
 
 ## 📋 Quick Reference Matrix
 
-| PR # | Title                      | Priority    | Status      | Action                     |
-| ---- | -------------------------- | ----------- | ----------- | -------------------------- |
-| #2   | pnpm/action-setup v3→v4    | 🔴 Critical | ⚠️ Blocked  | Fix build.yml v2→v3 first  |
-| #3   | codecov-action v4→v5       | 🔴 Critical | ⚠️ Blocked  | Update workflow parameters |
-| #4   | @types/node v20→v25        | 🔴 Critical | ⚠️ Validate | Run `pnpm typecheck`       |
-| #5   | vitest v1→v4               | 🔴 Critical | ⚠️ Validate | Run `pnpm test`            |
-| #6   | turbo + esbuild major      | 🔴 Critical | ⚠️ Validate | Run `pnpm build`           |
-| #8   | GitHub Actions permissions | 🟡 Medium   | ⚠️ Review   | Verify commit format       |
-| #7   | ora v8→v9                  | ✅ Low      | ✅ Ready    | Can merge anytime          |
+| PR #   | Title                      | Priority        | Status      | Action                    |
+| ------ | -------------------------- | --------------- | ----------- | ------------------------- |
+| #2     | pnpm/action-setup v3→v4    | 🔴 Critical     | ⚠️ Blocked  | Fix build.yml v2→v3 first |
+| #4     | @types/node v20→v25        | 🔴 Critical     | ⚠️ Validate | Run `pnpm typecheck`      |
+| #5     | vitest v1→v4               | 🔴 Critical     | ⚠️ Validate | Run `pnpm test`           |
+| #6     | turbo + esbuild major      | 🔴 Critical     | ⚠️ Validate | Run `pnpm build`          |
+| #8     | GitHub Actions permissions | 🟡 Medium       | ⚠️ Review   | Verify commit format      |
+| #7     | ora v8→v9                  | ✅ Low          | ✅ Ready    | Can merge anytime         |
+| ~~#3~~ | ~~codecov-action v4→v5~~   | ~~🔴 Critical~~ | 🔴 REJECTED | Codecov service removed   |
 
 ---
 
@@ -293,94 +293,7 @@
 
 ---
 
-## 🔴 PHASE 3: FIX WORKFLOW PARAMETERS
-
-### Step 3A: Fix PR #3 codecov-action Parameters
-
-**Risk**: HIGH - codecov CI check will fail if parameters wrong  
-**Blockers**: Workflow execution will error  
-**Action**: Update workflow parameters
-
-**Action Items**:
-
-1. **Search for codecov usage** in all workflows:
-
-   ```bash
-   grep -r "codecov" .github/workflows/ --include="*.yml"
-   ```
-
-2. **For each match, check the parameters**:
-
-   ```bash
-   # Look for codecov/codecov-action usage and parameters:
-   cat .github/workflows/*.yml | grep -A 10 "codecov/codecov-action"
-   ```
-
-3. **Expected old parameters** (v4):
-
-   ```yaml
-   - uses: codecov/codecov-action@v4
-     with:
-       file: ./coverage/... # ← DEPRECATED, change to 'files'
-       plugin: noop # ← DEPRECATED, change to 'plugins'
-   ```
-
-4. **Update each workflow file** with v5 parameters:
-
-   ```yaml
-   # BEFORE (v4 - deprecated):
-   - uses: codecov/codecov-action@v4
-     with:
-       file: ./coverage/coverage-final.json
-       plugin: noop
-
-   # AFTER (v5 - correct):
-   - uses: codecov/codecov-action@v5
-     with:
-       files: ./coverage/coverage-final.json
-       plugins: noop
-   ```
-
-5. **Create find-and-replace for each workflow**:
-
-   ```bash
-   # Example using sed (backup first!)
-   cp .github/workflows/test.yml .github/workflows/test.yml.bak
-   sed -i 's/file:/files:/g' .github/workflows/test.yml
-   sed -i 's/plugin:/plugins:/g' .github/workflows/test.yml
-   ```
-
-6. **Validate YAML syntax**:
-
-   ```bash
-   # Verify all workflow files are valid YAML
-   python3 -c "import yaml; yaml.safe_load(open('.github/workflows/test.yml'))" && echo "✅ Valid"
-   ```
-
-7. **Document which files were changed**:
-   - [ ] .github/workflows/test.yml (if codecov used)
-   - [ ] .github/workflows/ci.yml (if codecov used)
-   - [ ] .github/workflows/pr-checks.yml (if codecov used)
-   - [ ] Any other workflow files with codecov
-
-8. **Commit changes**:
-
-   ```bash
-   git add .github/workflows/
-   git commit -m "ci: update codecov-action parameters from v4 to v5 format (file→files, plugin→plugins)"
-   ```
-
-9. **Verify changes**:
-   ```bash
-   git diff HEAD~1 .github/workflows/
-   # Should show: file: → files:, plugin: → plugins:
-   ```
-
-**Critical**: Without these changes, codecov step will FAIL in CI after PR #3 merges
-
----
-
-## 🟡 PHASE 4: CONDITIONAL MERGES
+## PHASE 4: CONDITIONAL MERGES
 
 ### Step 4A: PR #2 - pnpm/action-setup v3→v4
 

@@ -14,7 +14,8 @@
 | **Total PRs**        | 7            | 1 feature (Copilot), 6 dependency updates (Dependabot)                |
 | **Commit Format**    | ✅ COMPLIANT | All PRs use correct `build(deps)`, `build(deps-dev)`, or `ci:` format |
 | **Breaking Changes** | 🔴 CRITICAL  | 4 PRs have breaking changes requiring validation/fixes                |
-| **Merge Blockers**   | 🔴 2 PRs     | PR #3 (codecov), PR #2 (pnpm action inconsistency)                    |
+| **Merge Blockers**   | 🔴 1 PR      | PR #2 (pnpm action inconsistency)                                     |
+| **Status**           | 📝 NOTE      | PR #3 (codecov) rejected - codecov removed from project               |
 | **Workflow Issues**  | ⚠️ DETECTED  | Inconsistent pnpm/action-setup versions across workflows              |
 | **Ready to Merge**   | ✅ 1 PR      | PR #7 (ora minor bump only)                                           |
 
@@ -24,89 +25,20 @@
 
 ### PR #3: build(deps): Bump codecov/codecov-action from 4 to 5
 
-**Status**: 🔴 **BLOCKED** - Requires workflow file updates  
+**Status**: 🔴 **REJECTED** - Codecov removed from project  
 **Author**: dependabot[bot]  
 **Created**: 2026-02-03 | **Updated**: 2026-02-07  
-**Commits**: 1 | **Comments**: 1
+**Decision**: Close PR - Codecov service has been completely removed due to cost constraints ($12/month API cost)
 
-#### Analysis:
+#### Action Taken:
 
-| Criterion             | Status             | Finding                                                |
-| --------------------- | ------------------ | ------------------------------------------------------ |
-| **Commit Format**     | ✅ CORRECT         | `build(deps): Bump codecov/codecov-action from 4 to 5` |
-| **Breaking Changes**  | 🔴 CRITICAL        | v5 deprecates core parameters                          |
-| **Type Safety**       | ✅ N/A             | YAML configuration files                               |
-| **Test Coverage**     | ✅ IMPLICIT        | Tested via CI after merge                              |
-| **Documentation**     | ✅ EXCELLENT       | Comprehensive migration guide provided                 |
-| **Project Structure** | 🔴 REQUIRES UPDATE | Workflow files need immediate changes                  |
+✅ All codecov references removed from:
 
-#### Critical Breaking Changes:
+- `.github/workflows/test.yml` - Removed codecov upload step
+- `.github/workflows/ci.yml` - Removed codecov upload step and CODECOV_TOKEN references
+- Documentation files - Removed codecov integration notes
 
-```yaml
-# DEPRECATED in v5:
-- file → files (plural)        # Parameter renamed
-- plugin → plugins (plural)    # Parameter renamed
-
-# NEW optional parameters added:
-+ binary
-+ gcov_args
-+ gcov_executable
-+ gcov_ignore
-+ gcov_include
-+ report_type
-+ skip_validation
-+ swift_project
-```
-
-#### What Will Break:
-
-If workflows still use `file:` or `plugin:` with codecov/codecov-action v5:
-
-- ❌ codecov step will **FAIL** in all CI runs
-- ❌ Coverage reporting will not execute
-- ❌ PR merge blocked by failed CI check
-
-#### Remediation Steps:
-
-1. **IMMEDIATE**: Search all workflow files for codecov-action usage:
-
-   ```bash
-   grep -r "codecov-action\|codecov/codecov-action" .github/workflows/
-   ```
-
-2. **UPDATE workflow files**:
-   - Find all instances of `file:` parameter → change to `files:`
-   - Find all instances of `plugin:` parameter → change to `plugins:`
-   - Example:
-
-     ```yaml
-     # BEFORE (v4):
-     - uses: codecov/codecov-action@v4
-       with:
-         file: ./coverage/coverage-final.json
-         plugin: noop
-
-     # AFTER (v5):
-     - uses: codecov/codecov-action@v5
-       with:
-         files: ./coverage/coverage-final.json
-         plugins: noop
-     ```
-
-3. **VALIDATE**: Check all affected workflows:
-   - `.github/workflows/test.yml` (if exists)
-   - `.github/workflows/ci.yml` (if uses codecov)
-   - `.github/workflows/pr-checks.yml` (if uses codecov)
-   - Any other workflow files with codecov step
-
-4. **TEST**: After updates, manually trigger workflow or merge and verify CI succeeds
-
-#### Recommended Action:
-
-🔴 **DO NOT MERGE** until workflow files are updated. Either:
-
-- **Option A**: Update workflow files in THIS PR before merge, OR
-- **Option B**: Create separate PR with workflow updates, merge it first, then merge this PR
+**Coverage Strategy**: Local coverage reports only (`pnpm test:coverage`), no external upload service
 
 ---
 
@@ -298,6 +230,7 @@ Major version bump with breaking changes:
    - Confirm no warnings in build logs
 
 5. **Document changes** in CHANGELOG:
+
    ```markdown
    ### Dependencies (v0.X.0)
 
@@ -404,6 +337,7 @@ Major version bump with breaking changes:
    ```
 
 6. **Document changes**:
+
    ```markdown
    ### Dependencies (v0.X.0)
 
@@ -514,6 +448,7 @@ v20.19.31 → v21 → v22 → v23 → v24 → v25.2.0
    ```
 
 5. **Document changes**:
+
    ```markdown
    ### Dependencies (v0.X.0)
 
@@ -599,7 +534,7 @@ v20.19.31 → v21 → v22 → v23 → v24 → v25.2.0
 
 4. **Test workflows** after merge:
    - Monitor first few runs for permission errors
-   - Verify codecov, artifact upload, etc. still work
+   - Verify artifact upload and workflow execution work correctly
    - Check GitHub Actions logs for warnings
 
 #### Recommended Action:
@@ -681,11 +616,10 @@ TIER 2 (VALIDATE - Do Next):
 
 TIER 3 (CONDITIONAL - Then):
 5. PR #2 (pnpm/action-setup) - After build.yml fixed
-6. PR #3 (codecov-action) - After workflow updates
 
 TIER 4 (SAFE - Last):
-7. PR #8 (GitHub Actions workflows) - Verify commit format
-8. PR #7 (ora) - Can merge anytime
+6. PR #8 (GitHub Actions workflows) - Verify commit format
+7. PR #7 (ora) - Can merge anytime
 ```
 
 ### Dependency Graph:
@@ -694,7 +628,6 @@ TIER 4 (SAFE - Last):
 build.yml fix (prerequisite)
     ↓
     ├─→ PR #2 (pnpm/action-setup v3→v4)
-    ├─→ PR #3 (codecov-action v4→v5) [requires workflow updates]
     ├─→ PR #4 (@types/node typecheck)
     ├─→ PR #5 (vitest test validation)
     └─→ PR #6 (turbo+esbuild build validation)
@@ -702,6 +635,8 @@ build.yml fix (prerequisite)
          ├─→ PR #8 (GitHub Actions workflows)
          ├─→ PR #7 (ora - safe anytime)
          └─→ MERGE READY ✅
+
+[PR #3 (codecov) removed - codecov service discontinued]
 ```
 
 ---
@@ -710,13 +645,9 @@ build.yml fix (prerequisite)
 
 ### For PR #3 (codecov-action):
 
-- [ ] Search workflows for codecov usage: `grep -r "codecov" .github/workflows/`
-- [ ] Review all matches for `file:` or `plugin:` parameters
-- [ ] Update `file:` → `files:` if found
-- [ ] Update `plugin:` → `plugins:` if found
-- [ ] Validate workflow YAML syntax
-- [ ] Run workflow locally or merge and verify CI succeeds
-- [ ] Document changes in CHANGELOG
+**STATUS**: REJECTED - Codecov removed from project (see PR #3 section above)
+
+- ❌ No action required (PR to be closed)
 
 ### For PR #2 (pnpm/action-setup):
 
@@ -804,7 +735,6 @@ All PRs follow the conventional commit format correctly:
 
 ### Documentation: ✅ MOSTLY COMPLETE
 
-- PR #3 (codecov): Excellent migration documentation
 - PR #8 (workflows): Comprehensive PR description
 - Others: Standard Dependabot documentation
 
@@ -846,11 +776,6 @@ All PRs follow the conventional commit format correctly:
    pnpm install
    pnpm typecheck
    # Verify @types/node v25 compatibility
-   ```
-
-5. **UPDATE codecov parameters** in workflows:
-   ```bash
-   # Search for and update: file: → files:, plugin: → plugins:
    ```
 
 ---

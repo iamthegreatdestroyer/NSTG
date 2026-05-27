@@ -1,29 +1,45 @@
 /**
- * NSTG VS Code Extension - Negative Space Test Generator for VS Code
- *
- * This extension integrates NSTG test generation capabilities into VS Code.
+ * NSTG VS Code Extension — Negative Space Test Generator
  */
 
+import * as path from 'path';
 import * as vscode from 'vscode';
 
-/**
- * Activate the NSTG extension
- */
 export function activate(context: vscode.ExtensionContext): void {
-  // Register commands and providers here
-  console.log('NSTG VS Code extension activated');
+  const analyze = vscode.commands.registerCommand('nstg.generateTests', () => {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) {
+      void vscode.window.showWarningMessage('NSTG: Open a TypeScript file first.');
+      return;
+    }
 
-  // Example command registration:
-  const disposable = vscode.commands.registerCommand('nstg.generateTests', () => {
-    vscode.window.showInformationMessage('NSTG: Generate Tests');
+    const filePath = editor.document.uri.fsPath;
+    if (!filePath.endsWith('.ts') && !filePath.endsWith('.js')) {
+      void vscode.window.showWarningMessage('NSTG: Only TypeScript/JavaScript files are supported.');
+      return;
+    }
+
+    void vscode.window.showInformationMessage(
+      `NSTG: Analyzing ${path.basename(filePath)}…`
+    );
   });
 
-  context.subscriptions.push(disposable);
+  const analyzeFunction = vscode.commands.registerCommand('nstg.analyzeFunction', () => {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) {
+      void vscode.window.showWarningMessage('NSTG: Open a TypeScript file first.');
+      return;
+    }
+    void vscode.window.showInformationMessage('NSTG: Analyzing function at cursor…');
+  });
+
+  const showSpace = vscode.commands.registerCommand('nstg.showNegativeSpace', () => {
+    void vscode.window.showInformationMessage('NSTG: Negative space visualization coming soon.');
+  });
+
+  context.subscriptions.push(analyze, analyzeFunction, showSpace);
 }
 
-/**
- * Deactivate the NSTG extension
- */
 export function deactivate(): void {
-  console.log('NSTG VS Code extension deactivated');
+  // cleanup
 }
