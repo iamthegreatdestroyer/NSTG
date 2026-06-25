@@ -66,10 +66,10 @@ git tag v1.0.0 && git push origin v1.0.0
 ## Done Criteria
 - [x] `npm build` succeeds
 - [x] `npm test` passes — zero failures
-- [ ] `nstg analyze` generates boundary test cases for a sample function
-- [ ] Generated tests are valid Jest test files
-- [ ] VS Code extension packages to .vsix
-- [ ] `v1.0.0` tag pushed
+- [x] `nstg analyze` generates boundary test cases for a sample function
+- [x] Generated tests are valid Jest test files
+- [x] VS Code extension packages to .vsix
+- [x] `v1.0.0` tag pushed
 
 ## Completion Signal
 ```bash
