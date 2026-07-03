@@ -9,6 +9,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { resolve, basename, dirname, join } from 'path';
+import { fileURLToPath } from 'node:url';
 import {
   FunctionAnalyzer,
   NegativeSpaceCalculator,
@@ -141,3 +142,13 @@ export function main(): void {
 }
 
 export default main;
+
+// main() was defined, exported, and correctly wired as the package.json
+// "bin" target -- but nothing ever actually called it, so every real
+// invocation loaded the module, defined main, and exited 0 without
+// running anything. This guard runs it when the file is executed
+// directly (`node dist/index.js ...`) while staying inert when imported
+// by cli.test.ts, which only needs main's reference, not a live run.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main();
+}
