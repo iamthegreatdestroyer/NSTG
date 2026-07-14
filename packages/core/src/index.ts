@@ -1,5 +1,4 @@
 // Engine
-// export { NSTGEngine } from './engine/nstg-engine.js';  // TODO: File doesn't exist yet
 export { FunctionAnalyzer } from './engine/function-analyzer.js';
 
 // Type Space
