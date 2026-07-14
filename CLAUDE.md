@@ -68,7 +68,7 @@ git tag v1.0.0 && git push origin v1.0.0
 - [x] `npm test` passes — zero failures
 - [x] `nstg analyze` generates boundary test cases for a sample function
 - [x] Generated tests are valid Jest test files
-- [x] VS Code extension packages to .vsix
+- [ ] VS Code extension packaged to .vsix — UNVERIFIED: no .vsix artifact present in apps/vscode; run `vsce package` on a build-capable machine to confirm (if it fails, this becomes a real fix)
 - [x] `v1.0.0` tag pushed
 
 ## Completion Signal

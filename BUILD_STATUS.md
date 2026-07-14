@@ -34,7 +34,7 @@ Generated: 2026-05-27
 - [x] `npm test` passes — 67 tests, zero failures
 - [x] `nstg analyze` generates boundary test cases for `examples/divide.ts`
 - [x] Generated tests are valid Jest/Vitest test files
-- [x] VS Code extension packages to `.vsix` (`apps/vscode/nstg-vscode-0.0.0.vsix`)
+- [ ] VS Code extension packaged to `.vsix` — UNVERIFIED: no `.vsix` artifact present in `apps/vscode`; run `vsce package` on a build-capable machine to confirm (if it fails, this becomes a real fix)
 - [x] `v1.0.0` tag pushed
 
 ## Build Tool
