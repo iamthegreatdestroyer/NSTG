@@ -12,7 +12,7 @@ import { afterEach, beforeEach, vi } from 'vitest';
  * This must happen before any imports of vscode in tests
  */
 vi.mock('vscode', async () => {
-  const { mockVscode } = await import('./mocks/vscode');
+  const { mockVscode } = await import('./mocks/vscode.js');
   return mockVscode;
 });
 

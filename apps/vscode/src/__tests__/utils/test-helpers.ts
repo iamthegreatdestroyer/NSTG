@@ -79,7 +79,8 @@ export function verifyCommandRegistered(commandId: string): boolean {
  */
 export function getLastMockCall(mockFn: ReturnType<typeof vi.fn>): any[] {
   const calls = mockFn.mock.calls;
-  return calls.length > 0 ? calls[calls.length - 1] : [];
+  // calls[idx] is any[] | undefined under noUncheckedIndexedAccess
+  return calls[calls.length - 1] ?? [];
 }
 
 /**
